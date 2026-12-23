@@ -18,11 +18,11 @@ return new class extends Migration
             $table->integer('sum_in_kopecks');
         });
 
-        Schema::create('orders_lines', function (Blueprint $table) {
+        Schema::create('order_lines', function (Blueprint $table) {
             $table->foreignUuid('order_id')->constrained('orders')->noActionOnDelete();
             $table->foreignUuid('offer_id')->constrained('offers')->noActionOnDelete();
-            $table->smallInteger('count');
-            $table->integer('item_cost_in_kopecks');
+            $table->foreignUuid('offer_unit_id')->constrained('offer_units')->noActionOnDelete();
+            $table->integer('item_price_in_kopecks');
             $table->integer('sum_price_in_kopecks');
         });
     }
@@ -32,7 +32,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('orders_lines');
+        Schema::dropIfExists('order_lines');
         Schema::dropIfExists('orders');
     }
 };

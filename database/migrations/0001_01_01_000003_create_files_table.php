@@ -14,12 +14,14 @@ return new class extends Migration
         Schema::create('files', function (Blueprint $table) {
             $table->uuid('id')->primary();
             $table->timestamps();
+            $table->string('name', 128)->unique();
             $table->string('path', 255)->unique();
             $table->integer('width')->nullable();
             $table->integer('height')->nullable();
             $table->string('alt', 64);
             $table->string('title', 64)->nullable();
-            $table->enum('type', ['image', 'video']);
+            $table->string('type', 64);
+            $table->integer('size');
         });
     }
 

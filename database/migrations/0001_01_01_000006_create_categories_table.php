@@ -14,9 +14,10 @@ return new class extends Migration
         Schema::create('categories', function (Blueprint $table) {
             $table->uuid('id')->primary();
             $table->timestamps();
-            $table->string('alias', 128)->unique();
+            $table->string('alias', 128)->unique()->index();
+            $table->boolean('active');
             $table->string('name', 128)->unique();
-            $table->index('alias');
+            $table->foreignUuid('parent_id')->nullable()->constrained('categories', 'id')->cascadeOnDelete();
         });
     }
 

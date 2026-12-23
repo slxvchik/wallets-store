@@ -11,14 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('leather', function (Blueprint $table) {
+        Schema::create('leathers', function (Blueprint $table) {
             $table->uuid('id')->primary();
             $table->timestamps();
+            $table->boolean('active');
             $table->string('name', 64)->unique();
-            $table->enum('tanning', ['chrome', 'vegetable', 'mixed']);
-            $table->foreignUuid('manufacturer_id')->nullable()->constrained('manufacturers')->cascadeOnDelete();
-            $table->index('tanning');
-            $table->index('manufacturer_id');
+            $table->enum('tanning', ['chrome', 'vegetable', 'mixed'])->index();
         });
     }
 
@@ -27,6 +25,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('leather');
+        Schema::dropIfExists('leathers');
     }
 };

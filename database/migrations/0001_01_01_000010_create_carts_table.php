@@ -17,12 +17,11 @@ return new class extends Migration
             $table->foreignId('user_id')->nullable()->constrained('users')->cascadeOnDelete();
         });
 
-        Schema::create('carts_lines', function (Blueprint $table) {
+        Schema::create('cart_lines', function (Blueprint $table) {
             $table->foreignUuid('cart_id')->constrained('carts')->cascadeOnDelete();
             $table->foreignUuid('offer_id')->constrained('offers')->cascadeOnDelete();
-            $table->smallInteger('count');
-            $table->primary(['cart_id', 'offer_id']);
-            $table->index('cart_id');
+            $table->foreignUuid('offer_unit_id')->constrained('offer_units')->cascadeOnDelete();
+            $table->primary(['cart_id', 'offer_unit_id']);
         });
     }
 
@@ -31,7 +30,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('carts_lines');
+        Schema::dropIfExists('cart_lines');
         Schema::dropIfExists('carts');
     }
 };
