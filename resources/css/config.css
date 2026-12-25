@@ -1,0 +1,17 @@
+:root {
+    --font-sans: 'Inter',Arial,sans-serif,serif;
+    --font-serif: 'Cormorant Garamond',Georgia,serif;
+
+    --color-white: #FFFFFF;
+    --color-white-100: #F6F4F0;
+    --color-white-200: #EDEAE2;
+    --color-white-300: #DCD7CD;
+    --color-gray: #6E6A63;
+    --color-black: #1a1918;
+    --color-brown: #8C4A27;
+
+    --transition-duration: 0.5s;
+    --transition-duration-fast: 0.2s;
+
+    --ease: cubic-bezier(.22,1,.36,1);
+}
